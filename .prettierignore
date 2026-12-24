@@ -1,0 +1,19 @@
+# Kit documents, frozen content and generated files keep their own layout.
+*.md
+*.html
+package-lock.json
+packages/content/src/levels
+packages/content/private
+dist
+coverage
+test-results
+design
+reference
+prompts
+docs
+tracking
+scripts
+ops
+tests/kit.test.mjs
+tests/deploy.test.mjs
+.local

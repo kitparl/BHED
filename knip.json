@@ -1,0 +1,18 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": ["reference/**", "scripts/**", "tests/*.mjs"],
+  "workspaces": {
+    ".": {
+      "entry": ["tools/*.ts", "tests/**/*.test.ts", "tests/**/*.spec.ts", "tests/db/setup.ts", "vitest.db.config.ts"]
+    },
+    "apps/server": {
+      "entry": ["src/{main,migrate,admin,board-worker}.ts"]
+    },
+    "apps/web": {
+      "entry": ["src/main.tsx", "src/sw.js"]
+    },
+    "packages/*": {
+      "entry": ["src/all.ts"]
+    }
+  }
+}

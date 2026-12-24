@@ -1,0 +1,71 @@
+name: bhed
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "5"
+services:
+  db:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_USER: bhed_owner
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:?missing}
+      POSTGRES_DB: bhed
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U bhed_owner -d bhed"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    mem_limit: 512m
+    networks: [private]
+  migrate:
+    image: bhed-app:${BHED_TAG:?missing}
+    profiles: [tools]
+    restart: "no"
+    environment:
+      NODE_ENV: production
+      PGHOST: db
+      PGDATABASE: bhed
+      PGUSER: bhed_owner
+      PGPASSWORD: ${DB_OWNER_PASSWORD:?missing}
+      APP_DB_PASSWORD: ${DB_APP_PASSWORD:?missing}
+    command: ["node","dist/migrate.js"]
+    networks: [private]
+  app:
+    image: bhed-app:${BHED_TAG:?missing}
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      NODE_ENV: production
+      PORT: "8080"
+      PGHOST: db
+      PGDATABASE: bhed
+      PGUSER: bhed_app
+      PGPASSWORD: ${DB_APP_PASSWORD:?missing}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?missing}
+      SESSION_SECRET: ${SESSION_SECRET:?missing}
+      SIGNUP_MODE: invite
+    ports:
+      - "127.0.0.1:${BHED_PORT:-4197}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:8080/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [private, edge]
+volumes:
+  pgdata:
+networks:
+  edge: {}
+  private:
+    internal: true

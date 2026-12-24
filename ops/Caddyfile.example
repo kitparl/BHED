@@ -1,0 +1,6 @@
+# Add a separate site to the host's existing Caddy config after validation.
+# Match the configured DNS name and loopback port. Do not replace other sites.
+game.example.com {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:4197
+}

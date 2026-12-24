@@ -1,0 +1,632 @@
+[
+  {
+    "arc": "G01",
+    "world": "Ghost Protocol",
+    "title": "Gate memories",
+    "objective": "Separate three maximum windows using two different tiles",
+    "edge": "Repeated maxima survive until their last index leaves",
+    "first": "G01",
+    "last": "G05"
+  },
+  {
+    "arc": "G02",
+    "world": "Ghost Protocol",
+    "title": "Sorted footsteps",
+    "objective": "Split maximum, median and last value by reordering a tail",
+    "edge": "Equal values can hide the middle position",
+    "first": "G06",
+    "last": "G10"
+  },
+  {
+    "arc": "G03",
+    "world": "Ghost Protocol",
+    "title": "Shape echoes",
+    "objective": "Separate total distinct count, recent distinct count and longest run",
+    "edge": "Adjacent runs differ from total frequency",
+    "first": "G11",
+    "last": "G15"
+  },
+  {
+    "arc": "G04",
+    "world": "Ghost Protocol",
+    "title": "Remainder rails",
+    "objective": "Separate sum modulo six, absolute difference and last value",
+    "edge": "Zero is a valid remainder",
+    "first": "G16",
+    "last": "G20"
+  },
+  {
+    "arc": "G05",
+    "world": "Ghost Protocol",
+    "title": "Low tide",
+    "objective": "Split global, three-step and two-step minima",
+    "edge": "A second minimum can outlive the first",
+    "first": "G21",
+    "last": "G25"
+  },
+  {
+    "arc": "G06",
+    "world": "Ghost Protocol",
+    "title": "Conditional tracks",
+    "objective": "Use an even or odd final tile to switch one ghost's rule",
+    "edge": "Branch selection occurs after the move",
+    "first": "G26",
+    "last": "G30"
+  },
+  {
+    "arc": "G07",
+    "world": "Ghost Protocol",
+    "title": "Queue ferry",
+    "objective": "Route arrivals through a bounded first-in-first-out ferry",
+    "edge": "Removing before enqueue changes capacity",
+    "first": "G31",
+    "last": "G35"
+  },
+  {
+    "arc": "G08",
+    "world": "Ghost Protocol",
+    "title": "Stack cliffs",
+    "objective": "Unwind colored tokens in last-in-first-out order",
+    "edge": "Popping an empty stack is illegal",
+    "first": "G36",
+    "last": "G40"
+  },
+  {
+    "arc": "G09",
+    "world": "Ghost Protocol",
+    "title": "Twin scouts",
+    "objective": "Move opposite pointers to isolate a target pair",
+    "edge": "Equal numbers can be at different indices",
+    "first": "G41",
+    "last": "G45"
+  },
+  {
+    "arc": "G10",
+    "world": "Ghost Protocol",
+    "title": "Pass of echoes",
+    "objective": "Combine queue expiry, a stack and a moving window",
+    "edge": "An earlier tie returns after the leader exits",
+    "first": "G46",
+    "last": "G50"
+  },
+  {
+    "arc": "N01",
+    "world": "Numberverse",
+    "title": "Balance bridge",
+    "objective": "Place weights so two pans level",
+    "edge": "The same total can use a different number of pieces",
+    "first": "N01",
+    "last": "N05"
+  },
+  {
+    "arc": "N02",
+    "world": "Numberverse",
+    "title": "Odd footsteps",
+    "objective": "Reach a target parity by flipping linked lamps",
+    "edge": "An even number of flips cancels",
+    "first": "N06",
+    "last": "N10"
+  },
+  {
+    "arc": "N03",
+    "world": "Numberverse",
+    "title": "Clock garden",
+    "objective": "Align hands with forward and backward jumps",
+    "edge": "Wrap through zero",
+    "first": "N11",
+    "last": "N15"
+  },
+  {
+    "arc": "N04",
+    "world": "Numberverse",
+    "title": "Missing share",
+    "objective": "Build a target fraction with exact parts",
+    "edge": "Different denominators can represent one share",
+    "first": "N16",
+    "last": "N20"
+  },
+  {
+    "arc": "N05",
+    "world": "Numberverse",
+    "title": "Factor forge",
+    "objective": "Pair gears by shared divisors to complete a chain",
+    "edge": "One is a divisor but cannot be a required shared factor above one",
+    "first": "N21",
+    "last": "N25"
+  },
+  {
+    "arc": "N06",
+    "world": "Numberverse",
+    "title": "Budget boat",
+    "objective": "Maximize value while staying inside a capacity",
+    "edge": "Best ratio can leave an unusable gap",
+    "first": "N26",
+    "last": "N30"
+  },
+  {
+    "arc": "N07",
+    "world": "Numberverse",
+    "title": "Digit loom",
+    "objective": "Assemble a constrained number from unique digits",
+    "edge": "Leading zeros depend on the stated representation",
+    "first": "N31",
+    "last": "N35"
+  },
+  {
+    "arc": "N08",
+    "world": "Numberverse",
+    "title": "Remainder wells",
+    "objective": "Fill to meet several displayed remainder clues",
+    "edge": "Some clue pairs are redundant",
+    "first": "N36",
+    "last": "N40"
+  },
+  {
+    "arc": "N09",
+    "world": "Numberverse",
+    "title": "Fair exchange",
+    "objective": "Settle balances using fewest token transfers",
+    "edge": "Smallest immediate transfer can waste a move",
+    "first": "N41",
+    "last": "N45"
+  },
+  {
+    "arc": "N10",
+    "world": "Numberverse",
+    "title": "Market eclipse",
+    "objective": "Schedule purchases between changing prices and a hard limit",
+    "edge": "Fees and ties invalidate naive greedy choices",
+    "first": "N46",
+    "last": "N50"
+  },
+  {
+    "arc": "P01",
+    "world": "Mutation",
+    "title": "Turning leaves",
+    "objective": "Rotate asymmetric tiles to match a silhouette",
+    "edge": "Rotation differs from reflection",
+    "first": "P01",
+    "last": "P05"
+  },
+  {
+    "arc": "P02",
+    "world": "Mutation",
+    "title": "Mirror lake",
+    "objective": "Reflect a motif across a marked axis",
+    "edge": "A point on the axis stays still",
+    "first": "P06",
+    "last": "P10"
+  },
+  {
+    "arc": "P03",
+    "world": "Mutation",
+    "title": "Color weave",
+    "objective": "Complete shape and texture cycles together",
+    "edge": "The two cycles can be out of phase",
+    "first": "P11",
+    "last": "P15"
+  },
+  {
+    "arc": "P04",
+    "world": "Mutation",
+    "title": "Folded path",
+    "objective": "Predict marked squares after successive paper folds",
+    "edge": "Overlapping layers can reverse order",
+    "first": "P16",
+    "last": "P20"
+  },
+  {
+    "arc": "P05",
+    "world": "Mutation",
+    "title": "Switch bloom",
+    "objective": "Flip a cluster of neighboring cells into a goal state",
+    "edge": "A corner has fewer neighbors",
+    "first": "P21",
+    "last": "P25"
+  },
+  {
+    "arc": "P06",
+    "world": "Mutation",
+    "title": "Shadow tiles",
+    "objective": "Reconstruct a small model from two projections",
+    "edge": "Several models may have identical views",
+    "first": "P26",
+    "last": "P30"
+  },
+  {
+    "arc": "P07",
+    "world": "Mutation",
+    "title": "Broken mosaic",
+    "objective": "Tile a broken region without overlap",
+    "edge": "An early fit may isolate a pocket",
+    "first": "P31",
+    "last": "P35"
+  },
+  {
+    "arc": "P08",
+    "world": "Mutation",
+    "title": "Growth rings",
+    "objective": "Infer a bounded local growth rule and predict a step",
+    "edge": "Edges obey only the displayed boundary policy",
+    "first": "P36",
+    "last": "P40"
+  },
+  {
+    "arc": "P09",
+    "world": "Mutation",
+    "title": "Moving constellations",
+    "objective": "Track identity through rotations and swaps",
+    "edge": "Coincident positions do not merge objects",
+    "first": "P41",
+    "last": "P45"
+  },
+  {
+    "arc": "P10",
+    "world": "Mutation",
+    "title": "Prism gate",
+    "objective": "Chain transforms to restore a layered emblem",
+    "edge": "Transform order matters",
+    "first": "P46",
+    "last": "P50"
+  },
+  {
+    "arc": "D01",
+    "world": "Detective",
+    "title": "One false clue",
+    "objective": "Identify the only suspect consistent with one false statement",
+    "edge": "An accusation need not be true",
+    "first": "D01",
+    "last": "D05"
+  },
+  {
+    "arc": "D02",
+    "world": "Detective",
+    "title": "Seating circle",
+    "objective": "Place people using relative position clues",
+    "edge": "Rotations are equivalent unless anchored",
+    "first": "D06",
+    "last": "D10"
+  },
+  {
+    "arc": "D03",
+    "world": "Detective",
+    "title": "Train ledger",
+    "objective": "Infer arrival order from before and after clues",
+    "edge": "Unordered pairs remain ambiguous",
+    "first": "D11",
+    "last": "D15"
+  },
+  {
+    "arc": "D04",
+    "world": "Detective",
+    "title": "Twin alibis",
+    "objective": "Pair people, objects and rooms by exclusions",
+    "edge": "Only one option for a room can force a person",
+    "first": "D16",
+    "last": "D20"
+  },
+  {
+    "arc": "D05",
+    "world": "Detective",
+    "title": "Silent witness",
+    "objective": "Choose a question that splits possible cases",
+    "edge": "A vivid clue may remove no possibilities",
+    "first": "D21",
+    "last": "D25"
+  },
+  {
+    "arc": "D06",
+    "world": "Detective",
+    "title": "Broken clocks",
+    "objective": "Rebuild times using known offsets",
+    "edge": "Midnight crosses the date boundary",
+    "first": "D26",
+    "last": "D30"
+  },
+  {
+    "arc": "D07",
+    "world": "Detective",
+    "title": "Parcel trail",
+    "objective": "Trace exchanges to find the final holder",
+    "edge": "A return can undo the first exchange",
+    "first": "D31",
+    "last": "D35"
+  },
+  {
+    "arc": "D08",
+    "world": "Detective",
+    "title": "Truth council",
+    "objective": "Recover roles from conditional statements",
+    "edge": "A false premise makes an implication true",
+    "first": "D36",
+    "last": "D40"
+  },
+  {
+    "arc": "D09",
+    "world": "Detective",
+    "title": "Missing evidence",
+    "objective": "Mark claims as proven, disproven or unknown",
+    "edge": "Lack of proof does not imply falsehood",
+    "first": "D41",
+    "last": "D45"
+  },
+  {
+    "arc": "D10",
+    "world": "Detective",
+    "title": "Last hearing",
+    "objective": "Present a minimal subset of evidence for a unique verdict",
+    "edge": "A duplicate clue can be removed",
+    "first": "D46",
+    "last": "D50"
+  },
+  {
+    "arc": "T01",
+    "world": "Butterfly Effect",
+    "title": "River fork",
+    "objective": "Divert one stream to satisfy target ponds",
+    "edge": "A diversion starves a downstream pond",
+    "first": "T01",
+    "last": "T05"
+  },
+  {
+    "arc": "T02",
+    "world": "Butterfly Effect",
+    "title": "Light relay",
+    "objective": "Time switches with one-step delays",
+    "edge": "An update uses the previous tick",
+    "first": "T06",
+    "last": "T10"
+  },
+  {
+    "arc": "T03",
+    "world": "Butterfly Effect",
+    "title": "Rescue line",
+    "objective": "Schedule pickups before closing gates",
+    "edge": "Two actions compete for the same slot",
+    "first": "T11",
+    "last": "T15"
+  },
+  {
+    "arc": "T04",
+    "world": "Butterfly Effect",
+    "title": "Forest watch",
+    "objective": "Place a barrier before deterministic spread",
+    "edge": "A corner cut can change reachability",
+    "first": "T16",
+    "last": "T20"
+  },
+  {
+    "arc": "T05",
+    "world": "Butterfly Effect",
+    "title": "Power grid",
+    "objective": "Keep priority houses lit under a supply cap",
+    "edge": "A shared cable counts once",
+    "first": "T21",
+    "last": "T25"
+  },
+  {
+    "arc": "T06",
+    "world": "Butterfly Effect",
+    "title": "Busy station",
+    "objective": "Choose service order to minimize waiting under deadlines",
+    "edge": "Shortest job can miss an urgent deadline",
+    "first": "T26",
+    "last": "T30"
+  },
+  {
+    "arc": "T07",
+    "world": "Butterfly Effect",
+    "title": "Growing city",
+    "objective": "Budget resources across multiple turns",
+    "edge": "Recurring costs compound",
+    "first": "T31",
+    "last": "T35"
+  },
+  {
+    "arc": "T08",
+    "world": "Butterfly Effect",
+    "title": "Echo loop",
+    "objective": "Break a feedback loop using one intervention",
+    "edge": "An immediate fix can cause oscillation",
+    "first": "T36",
+    "last": "T40"
+  },
+  {
+    "arc": "T09",
+    "world": "Butterfly Effect",
+    "title": "Alternate future",
+    "objective": "Find the minimum changed events for a target state",
+    "edge": "Independent switches commute",
+    "first": "T41",
+    "last": "T45"
+  },
+  {
+    "arc": "T10",
+    "world": "Butterfly Effect",
+    "title": "Midnight valley",
+    "objective": "Keep several systems alive for a fixed horizon",
+    "edge": "A last-turn loss still fails",
+    "first": "T46",
+    "last": "T50"
+  },
+  {
+    "arc": "M01",
+    "world": "Mirror Dimension",
+    "title": "Lantern steps",
+    "objective": "Recall a short path after a study phase",
+    "edge": "A turn can revisit the same cell",
+    "first": "M01",
+    "last": "M05"
+  },
+  {
+    "arc": "M02",
+    "world": "Mirror Dimension",
+    "title": "Soundless pulse",
+    "objective": "Replay a visual rhythm as ordered groups",
+    "edge": "Pauses separate groups",
+    "first": "M06",
+    "last": "M10"
+  },
+  {
+    "arc": "M03",
+    "world": "Mirror Dimension",
+    "title": "Vanishing tiles",
+    "objective": "Restore the missing symbols from a grid",
+    "edge": "Repeated symbols need their positions",
+    "first": "M11",
+    "last": "M15"
+  },
+  {
+    "arc": "M04",
+    "world": "Mirror Dimension",
+    "title": "Reverse climb",
+    "objective": "Enter a stored sequence backward",
+    "edge": "The central item in odd length stays central",
+    "first": "M16",
+    "last": "M20"
+  },
+  {
+    "arc": "M05",
+    "world": "Mirror Dimension",
+    "title": "Moving masks",
+    "objective": "Track one marked object through visible swaps",
+    "edge": "A swap not touching the target leaves it still",
+    "first": "M21",
+    "last": "M25"
+  },
+  {
+    "arc": "M06",
+    "world": "Mirror Dimension",
+    "title": "Selective recall",
+    "objective": "Remember only tokens matching a visible cue",
+    "edge": "Distractors can have the same color",
+    "first": "M26",
+    "last": "M30"
+  },
+  {
+    "arc": "M07",
+    "world": "Mirror Dimension",
+    "title": "Reflected route",
+    "objective": "Replay a memorized path on a mirrored map",
+    "edge": "Left and right exchange only on one axis",
+    "first": "M31",
+    "last": "M35"
+  },
+  {
+    "arc": "M08",
+    "world": "Mirror Dimension",
+    "title": "Paired trails",
+    "objective": "Interleave two remembered paths by a visible schedule",
+    "edge": "One path can finish first",
+    "first": "M36",
+    "last": "M40"
+  },
+  {
+    "arc": "M09",
+    "world": "Mirror Dimension",
+    "title": "Changing cue",
+    "objective": "Apply a disclosed new filter to a studied set",
+    "edge": "Old and new criteria can overlap",
+    "first": "M41",
+    "last": "M45"
+  },
+  {
+    "arc": "M10",
+    "world": "Mirror Dimension",
+    "title": "Hall of selves",
+    "objective": "Recall a route, reverse it and identify one changed landmark",
+    "edge": "Order and location are separate clues",
+    "first": "M46",
+    "last": "M50"
+  },
+  {
+    "arc": "U01",
+    "world": "The Unknown",
+    "title": "Black box",
+    "objective": "Choose probes to discover a hidden shape predicate",
+    "edge": "The first positive example fits multiple hypotheses",
+    "first": "U01",
+    "last": "U05"
+  },
+  {
+    "arc": "U02",
+    "world": "The Unknown",
+    "title": "Alien abacus",
+    "objective": "Infer a small input-output operation",
+    "edge": "Different rules agree on equal inputs",
+    "first": "U06",
+    "last": "U10"
+  },
+  {
+    "arc": "U03",
+    "world": "The Unknown",
+    "title": "Fickle compass",
+    "objective": "Infer direction mapping with controlled probes",
+    "edge": "Cardinal directions alone can hide diagonals",
+    "first": "U11",
+    "last": "U15"
+  },
+  {
+    "arc": "U04",
+    "world": "The Unknown",
+    "title": "Two machines",
+    "objective": "Identify which transformation runs first",
+    "edge": "Some transforms commute on one sample",
+    "first": "U16",
+    "last": "U20"
+  },
+  {
+    "arc": "U05",
+    "world": "The Unknown",
+    "title": "Hidden weight",
+    "objective": "Use balance comparisons to identify a changed weight",
+    "edge": "A balanced scale eliminates candidates",
+    "first": "U21",
+    "last": "U25"
+  },
+  {
+    "arc": "U06",
+    "world": "The Unknown",
+    "title": "Boundary stones",
+    "objective": "Find a threshold with a limited number of tests",
+    "edge": "Endpoints can be valid thresholds",
+    "first": "U26",
+    "last": "U30"
+  },
+  {
+    "arc": "U07",
+    "world": "The Unknown",
+    "title": "Silent automaton",
+    "objective": "Infer a stateful rule from short input sequences",
+    "edge": "Reset and carry-over produce different observations",
+    "first": "U31",
+    "last": "U35"
+  },
+  {
+    "arc": "U08",
+    "world": "The Unknown",
+    "title": "Impossible room",
+    "objective": "Prove which goal is unreachable with the given moves",
+    "edge": "A conserved quantity blocks the obvious target",
+    "first": "U36",
+    "last": "U40"
+  },
+  {
+    "arc": "U09",
+    "world": "The Unknown",
+    "title": "One exception",
+    "objective": "Find a witness separating an almost-correct rule from the true rule",
+    "edge": "Rare equalities can refute the shortcut",
+    "first": "U41",
+    "last": "U45"
+  },
+  {
+    "arc": "U10",
+    "world": "The Unknown",
+    "title": "The final BHED",
+    "objective": "Infer a rule, produce a counterexample and design the shortest separating experiment",
+    "edge": "An answer must distinguish every remaining non-equivalent candidate",
+    "first": "U46",
+    "last": "U50"
+  }
+]
