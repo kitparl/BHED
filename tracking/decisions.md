@@ -28,3 +28,4 @@ Add actual LifeOS scan findings, choices, alternatives considered, impact, date 
 | 17 | 2026-12-25 | The moves of a round are removed after 90 days. The result stays | Shadow looks back 30 days. Statistics need only results |
 | 18 | 2026-12-25 | Restoring live data keeps the earlier database under another name | A mistaken restore can be undone |
 | 19 | 2026-12-25 | Blitz and duel boards are sent without hints | Those modes are competitive |
+| 20 | 2026-12-25 | Every world's first level is open from the start. Cross-world mix needs all seven world bosses | Owner asked for it. Levels inside a world still open one by one |

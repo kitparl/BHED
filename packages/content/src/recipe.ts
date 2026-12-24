@@ -28,10 +28,10 @@ export function metaOf(id: string): LevelMeta | null {
     n === 50 ? 'final' : n % 10 === 0 ? 'boss' : ((['discover', 'reverse', 'trap', 'optimize', 'combine'] as const)[pos] ?? 'combine')
   return { id, world: w, n, arc, mechanic: `${w}${pad(arc)}`, encounter, tier: Math.floor((n - 1) / 10) as Tier }
 }
-/** The campaign prerequisite, or null for the very first level. A boss at 50 opens the next world. */
+/** The campaign prerequisite. Null for the first level of each world, so every world can be started at once. */
 export function previousOf(id: string): string | null {
   const i = ALL_IDS.indexOf(id)
-  return i <= 0 ? null : (ALL_IDS[i - 1] ?? null)
+  return i <= 0 || id.endsWith('01') ? null : (ALL_IDS[i - 1] ?? null)
 }
 export const nextOf = (id: string): string | null => ALL_IDS[ALL_IDS.indexOf(id) + 1] ?? null
 

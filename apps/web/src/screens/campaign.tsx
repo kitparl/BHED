@@ -78,11 +78,6 @@ export function WorldMap({ world }: { world?: string }): ReactNode {
   const next = ALL_IDS.find((id) => !progress[id]?.stars) ?? 'U50'
   const chosen = WORLDS.find((w) => w === world) ?? (next[0] as WorldId)
   const cleared = (w: WorldId): number => ALL_IDS.filter((id) => id.startsWith(w) && progress[id]?.stars).length
-  const unlocked = (w: WorldId): boolean => {
-    const need = previousOf(levelId(w, 1))
-    return !need || !!progress[need]?.stars
-  }
-  const before = WORLDS[WORLDS.indexOf(chosen) - 1]
   const strip = useRef<HTMLElement>(null)
   useEffect(() => {
     const nav = strip.current
@@ -99,7 +94,7 @@ export function WorldMap({ world }: { world?: string }): ReactNode {
       </header>
       <nav className="worlds" ref={strip} aria-label={t('map.title')}>
         {WORLDS.map((w) => (
-          <Link key={w} to={`/map/${w}`} aria-current={w === chosen ? 'page' : undefined} className={unlocked(w) ? '' : 'locked'}>
+          <Link key={w} to={`/map/${w}`} aria-current={w === chosen ? 'page' : undefined}>
             <Keeper world={w} />
             <span>
               <b>{t(`world.${w}`)}</b>
@@ -111,7 +106,7 @@ export function WorldMap({ world }: { world?: string }): ReactNode {
       <section className="trek" data-world={chosen}>
         <header>
           <h2>{t(`world.${chosen}`)}</h2>
-          <p>{unlocked(chosen) || !before ? t(`world.${chosen}.line`) : t('map.locked', { w: { k: `world.${before}` } })}</p>
+          <p>{t(`world.${chosen}.line`)}</p>
         </header>
         {([0, 1, 2, 3, 4] as const).map((tier) => (
           <section key={tier}>

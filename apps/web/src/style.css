@@ -1244,9 +1244,6 @@ small {
   background: var(--raised);
   box-shadow: 0 4px 0 var(--mint);
 }
-.worlds .locked .keeper {
-  filter: grayscale(1) brightness(0.6);
-}
 .trek {
   background: rgb(16 22 42 / 0.86);
   border-radius: 24px;

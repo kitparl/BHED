@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { stars as starsOf, type Action, type Checkpoint, type MissTag, type Play, type Settled } from '@bhed/engine'
-import { metaOf, rankOf, WORLDS } from '@bhed/content'
+import { metaOf, rankOf } from '@bhed/content'
 import { Glyph, Keeper, useLook, useT } from '@bhed/ui'
 import {
   finish,
@@ -359,7 +359,6 @@ function Outcome({
   }, [])
   const gained = done?.grants.reduce((a, g) => a + g.amount, 0) ?? 0
   const rank = done && rankOf(done.xpAfter) > rankOf(done.xpBefore) ? rankOf(done.xpAfter) : null
-  const world = clear && round.puzzle.id.endsWith('50') ? WORLDS[WORLDS.findIndex((w) => w === round.puzzle.id[0]) + 1] : undefined
   const within = clear && starsOf(round.puzzle, { ...s.verdict, moves: s.moves }, 0) === 3
   const checks = [
     [true, 'win.star.clear'],
@@ -387,7 +386,6 @@ function Outcome({
           </ul>
           {gained > 0 && done && <p className="xp">{t(done.pending ? 'win.xp.pending' : 'win.xp', { n: gained })}</p>}
           {rank !== null && <p className="rank">{t('win.rank', { r: { k: `rank.${rank}` } })}</p>}
-          {world && <p className="rank">{t('win.world', { w: { k: `world.${world}` } })}</p>}
           {boss && <p className="speech">{t('play.boss.says', { name: { k: `boss.${boss}` }, x: { k: `boss.${boss}.outro` } })}</p>}
           {past && round.reason?.reason === 'miss' && <p>{t('shadow.improved')}</p>}
         </>

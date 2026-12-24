@@ -119,6 +119,13 @@ test('a locked level explains itself, and the next one opens after a win', async
   await expect(page).toHaveURL(/G02$/)
   await expect(page.locator('h1')).toContainText('G02')
 })
+test('the first level of every world is open to a new player', async ({ page }) => {
+  for (const w of ['N', 'P', 'D', 'T', 'M', 'U']) {
+    await start(page, `/play/${w}01`)
+    await expect(page.locator('.mission h1')).toContainText(`${w}01`)
+    await expect(page.locator('.stage')).toBeVisible()
+  }
+})
 test('reduced motion and focus on a rule both hold still', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await start(page)

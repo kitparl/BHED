@@ -40,6 +40,14 @@ describe('campaign', () => {
     const better = await c.level('G02')
     expect(better.body).toMatchObject({ stars: 3, bestStars: 3, xp: 25 })
   })
+  test('every world can be started at once, and only its first level', async () => {
+    const c = await signUp(b)
+    for (const w of ['N', 'U']) {
+      expect((await c.level(`${w}02`)).status).toBe(403)
+      expect((await c.level(`${w}01`)).status).toBe(200)
+      expect((await c.level(`${w}02`)).status).toBe(200)
+    }
+  })
   test('locked levels, unfinished rounds, illegal moves and old versions are refused', async () => {
     const c = await signUp(b)
     expect((await c.level('G03')).status).toBe(403)
@@ -212,11 +220,19 @@ describe('shadow', () => {
       clock.now = START
     }
   })
-  test('the cross-world mix waits for U50', async () => {
+  test('the cross-world mix waits for all seven world bosses', async () => {
     const c = await signUp(b)
-    expect((await c.send('POST', '/runs', { mode: 'mix' })).status).toBe(403)
+    const clear = (levels: string[]) =>
+      owner.query(
+        'INSERT INTO campaign_progress (user_id, level, stars) SELECT id, l, 1 FROM users, unnest($2::text[]) l WHERE handle=$1 ON CONFLICT DO NOTHING',
+        [c.name, levels],
+      )
+    // The last world alone is not enough now that every world can be started first.
     await skipTo(c.name, 'U50')
-    await owner.query("INSERT INTO campaign_progress (user_id, level, stars) SELECT id,'U50',1 FROM users WHERE handle=$1", [c.name])
+    await owner.query("DELETE FROM campaign_progress WHERE level='G50' AND user_id=(SELECT id FROM users WHERE handle=$1)", [c.name])
+    await clear(['U50'])
+    expect((await c.send('POST', '/runs', { mode: 'mix' })).status).toBe(403)
+    await clear(['G50'])
     const r = await run(c, { mode: 'mix' })
     expect(new Set(r.puzzle.phases.map((p) => p.m[0])).size).toBe(3)
     expect((await c.attempt(`/runs/${r.id}/attempts`, solve(r.puzzle))).body.outcome).toBe('clear')

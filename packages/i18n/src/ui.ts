@@ -67,7 +67,6 @@ export const ui = {
   'win.star.clear': ['Cleared', 'Poora kiya'],
   'win.star.hint': ['No hint', 'Bina hint'],
   'win.star.budget': ['Within budget', 'Budget ke andar'],
-  'win.world': ['{w} is open', '{w} khul gaya'],
   'miss.title': ['Not this time', 'Is baar nahi'],
   'miss.see': ['See what happened', 'Dekho kya hua'],
   'miss.WINDOW_EXPIRED': [
@@ -105,7 +104,6 @@ export const ui = {
 
   'map.title': ['Map', 'Naksha'],
   'map.progress': ['{n} of 50', '50 mein se {n}'],
-  'map.locked': ['Finish {w} to open this world.', 'Is world ke liye {w} poora karo.'],
   'map.node': ['{i}, level {id}, {title}, {n} of 3 stars', '{i}, level {id}, {title}, 3 mein se {n} stars'],
   'map.node.locked': ['{id}, locked', '{id}, band'],
   'map.node.boss': ['{id}, boss {title}, {n} of 3 stars', '{id}, boss {title}, 3 mein se {n} stars'],
@@ -159,7 +157,7 @@ export const ui = {
   'shadow.weekly.done': ['This week is done', 'Is hafte ka ho gaya'],
   'shadow.mix': ['Cross-world mix', 'Sab worlds ka mix'],
   'shadow.mix.line': ['Three worlds in one encounter.', 'Ek encounter mein teen worlds.'],
-  'shadow.mix.locked': ['Opens after U50', 'U50 ke baad khulega'],
+  'shadow.mix.locked': ['Opens after all seven world bosses', 'Saaton world bosses ke baad khulega'],
   'shadow.reset': ['Reset recommendations', 'Recommendations reset karo'],
   'shadow.reset.done': ['Recommendations reset. Your campaign is untouched.', 'Recommendations reset ho gaye. Campaign waisa hi hai.'],
   'shadow.improved': ['You solved what caught you last time.', 'Pichhli baar jahan atke the, is baar nikal gaye.'],

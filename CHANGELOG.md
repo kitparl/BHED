@@ -6,7 +6,7 @@ The first playable release. It has not been put on a public server yet.
 
 **English**
 
-- Seven worlds with 350 levels, including 35 bosses.
+- Seven worlds with 350 levels, including 35 bosses. Every world can be started straight away.
 - Daily five, Endless, Shadow, Blitz, Duel with a friend, and Mystery.
 - Accounts by invitation. Progress, settings and history follow you across devices.
 - Play without an account, then bring that progress in when you sign up.
@@ -16,7 +16,7 @@ The first playable release. It has not been put on a public server yet.
 
 **Hinglish**
 
-- Saat worlds, 350 levels, unmein 35 bosses.
+- Saat worlds, 350 levels, unmein 35 bosses. Har world seedha shuru kar sakte ho.
 - Aaj ke paanch, Endless, Shadow, Blitz, dost ke saath Duel, aur Mystery.
 - Account invitation se banta hai. Progress, settings aur history har device par milti hai.
 - Bina account ke khelo, baad mein sign up karke wahi progress le aao.

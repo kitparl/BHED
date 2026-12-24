@@ -21,7 +21,7 @@ import {
   type Tier,
   type Variant,
 } from '@bhed/engine'
-import { WORLDS, metaOf } from '@bhed/content'
+import { WORLDS, levelId, metaOf } from '@bhed/content'
 import type { BlitzView, DailyView, Mode, ShadowReason, ShadowView } from '@bhed/contracts'
 import { assemble, puzzleFingerprint, type Ask, unaided } from './boards.ts'
 import type { Context } from './context.ts'
@@ -41,6 +41,12 @@ async function learned(t: Tx | Db, userId: string): Promise<string[]> {
   const r = await t.query<{ level: string }>('SELECT level FROM campaign_progress WHERE user_id=$1 AND stars>0', [userId])
   const cleared = new Set(r.rows.map((x) => x.level))
   return SKILLS.flatMap(mechanicsOf).filter((m) => m === 'G01' || cleared.has(DISCOVER(m)))
+}
+/** The mix draws on any world, so it waits for all seven final bosses. */
+async function finished(t: Tx | Db, userId: string): Promise<boolean> {
+  const finals = WORLDS.map((w) => levelId(w, 50))
+  const r = await t.query('SELECT 1 FROM campaign_progress WHERE user_id=$1 AND stars>0 AND level = ANY($2)', [userId, finals])
+  return r.rowCount === finals.length
 }
 async function rounds(cx: Context, t: Tx | Db, userId: string): Promise<{ rounds: Round[]; turn: number }> {
   const u = (
@@ -215,8 +221,7 @@ export async function openMode(cx: Context, userId: string, b: OpenInput): Promi
       })
     }
     case 'mix': {
-      const done = await db.query("SELECT 1 FROM campaign_progress WHERE user_id=$1 AND level='U50' AND stars>0", [userId])
-      if (!done.rowCount) throw new Problem('forbidden')
+      if (!(await finished(db, userId))) throw new Problem('forbidden')
       const r = rng(seed)
       const asks = r
         .shuffle(WORLDS)
@@ -265,7 +270,7 @@ export async function shadowView(cx: Context, userId: string): Promise<ShadowVie
     rounds(cx, cx.db, userId),
     cx.db.query('SELECT 1 FROM shadow_weeks WHERE user_id=$1 AND week=$2', [userId, week]),
     cx.db.query("SELECT 1 FROM rewards WHERE user_id=$1 AND type='weekly' AND scope=$2", [userId, week]),
-    cx.db.query("SELECT 1 FROM campaign_progress WHERE user_id=$1 AND level='U50' AND stars>0", [userId]),
+    finished(cx.db, userId),
     cx.db.query<RunRow>(
       "SELECT * FROM runs WHERE user_id=$1 AND mode='shadow' AND status='open' AND engine_version=$2 ORDER BY updated_at DESC LIMIT 1",
       [userId, ENGINE_VERSION],
@@ -284,7 +289,7 @@ export async function shadowView(cx: Context, userId: string): Promise<ShadowVie
         SKILLS.filter((s) => mechanicsOf(s).some((m) => open.includes(m))),
       ),
     ))
-  return { pick, weekly: { open: isIndiaSunday(now) || !!kept.rowCount, week, done: !!done.rowCount }, mix: !!mix.rowCount }
+  return { pick, weekly: { open: isIndiaSunday(now) || !!kept.rowCount, week, done: !!done.rowCount }, mix }
 }
 export async function resetShadow(cx: Context, userId: string): Promise<void> {
   await tx(cx.db, async (t) => {
