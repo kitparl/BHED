@@ -92,5 +92,5 @@ for (const [path, name] of [
   test(`${name} opens a fresh board for a guest`, async ({ page }) => {
     await start(page, path)
     await expect(page.locator('.stage')).toBeVisible()
-    await expect(page.locator('.dock .tile, .stage button').first()).toBeVisible()
+    await expect(page.locator('.dock .tile:enabled, .stage button:enabled, .buttons .go:enabled').first()).toBeVisible()
   })

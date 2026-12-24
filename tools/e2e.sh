@@ -22,6 +22,7 @@ if [ -z "$only" ] || [ "$only" = dev ] || [ "$only" = chromium ]; then
   bash tools/check-dev.sh >"$logs/dev" 2>&1 &
   pids+=($!)
 fi
+finish
 if [ -z "$only" ] || [ "$only" = others ]; then
   start firefox --project=firefox
   start webkit --project=webkit --project=phone
