@@ -24,7 +24,8 @@ finish() {
 }
 start typecheck npm run -s typecheck
 start lint npm run -s lint
-start unused npm run -s check:unused
+# Knip's parser otherwise reserves a 6 GiB buffer, which a small server refuses. The findings are the same without it.
+start unused env KNIP_DISABLE_RAW_TRANSFER=1 npm run -s check:unused
 start content npm run -s check:content
 start i18n npm run -s check:i18n
 start kit npm run -s check:kit

@@ -57,4 +57,5 @@ Read the generated metadata summary only. Record detected package manager, app l
 1. Run `npm outdated` and `npm audit`. Update one group at a time and run `npm run verify`.
 2. Refresh the pinned images. Run `docker buildx imagetools inspect node:24-alpine` and `docker buildx imagetools inspect postgres:17-alpine`. Put the new top-level digest in `Dockerfile` for Node. PostgreSQL appears in both `ops/compose.yaml` and `deploy.sh`, so change both.
 3. Stay on PostgreSQL 17. A new major version cannot read the old data folder and needs a dump and restore.
-4. Do a restore check on a recent backup as described in DEPLOYMENT.md.
+4. After updating Knip, keep `KNIP_DISABLE_RAW_TRANSFER=1` in `tools/verify.sh`. Knip 6.58.0 with oxc-parser 0.162.0 otherwise reserves a 6 GiB buffer and the release stops on small servers. It only changes how the parser returns its result, not what is checked.
+5. Do a restore check on a recent backup as described in DEPLOYMENT.md.

@@ -19,6 +19,8 @@ No Git revision exists yet, so rows are identified by date.
 | Final tree | same | `npm run verify`, then `scripts/verify-release.sh` on an identical copy | Both pass. 92 browser tests, 40 database tests, 77 unit tests | | |
 | Local start | same | `npm run dev`, sign up and open Daily in Chromium | Works. Found and fixed: it shared port 8080 with another project on this computer. It now uses 4298 and refuses a port in use | tools/dev.sh | |
 | Owner report, start from Node 22 | macOS, Node 22.15 in the terminal, 2026-12-25 | `npm run dev` | Failed for the owner with an unknown .ts extension. Earlier runs had Node 24 set by hand. Scripts now pick Node 24 from nvm, or stop with a clear message | tools/node24.sh | |
+| Owner report, "Kuch gadbad hui" | Chromium and WebKit on `npm run dev`, 2026-12-25 | Guest visit to every screen | Every campaign level failed in development only. The browser refused the JSON level files. The built app was not affected. Also fixed: Vite printed 127.0.0.1, where writes are refused, and Blitz could open as already over | tests/e2e/dev.spec.ts, now part of `npm run verify` | |
+| Owner report, release fails in the unused-code check | Linux arm64 container, Node 24.24, address space limited with `ulimit -v`, 2026-12-25 | `npx knip` with and without `KNIP_DISABLE_RAW_TRANSFER=1` | Without: "Array buffer allocation failed" at 6 and 8 GB. With: passes at both. A planted unused file was reported identically by both | tools/verify.sh | Not run on the VPS |
 
 ## Deployment rehearsal
 

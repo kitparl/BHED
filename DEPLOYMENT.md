@@ -143,6 +143,7 @@ A password reset prints a temporary password and signs that person out everywher
 |---|---|
 | "Use a clean release checkout" | Run `git status`. Move your edits to the development copy |
 | Checks fail with "heap out of memory" or "Killed" | Free some memory or add swap, then run the command again. The live game is not affected |
+| `unused` fails with "Array buffer allocation failed" | Update to a revision whose `tools/verify.sh` sets `KNIP_DISABLE_RAW_TRANSFER=1`. Without it the unused-code check reserves 6 GB of address space at once, which many small servers refuse. Adding a little memory does not help. Do not remove the check |
 | "Existing data volume" | The database exists but its settings are gone. Restore `~/.config/bhed-vps` from your copy. Do not run `init` again |
 | The app is not healthy | `docker logs --tail 100 bhed-app-1` and `docker logs --tail 100 bhed-db-1` |
 | HTTPS works but Duel does not connect | Another proxy or CDN is blocking WebSockets for this hostname |
